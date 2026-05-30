@@ -1,0 +1,95 @@
+{
+  "name": "@allstak/svelte",
+  "version": "0.1.0",
+  "description": "Official AllStak SDK for Svelte and SvelteKit — automatic error tracking, structured logs, distributed tracing, and observability on the client and the server (SSR).",
+  "keywords": [
+    "svelte",
+    "sveltekit",
+    "observability",
+    "error-tracking",
+    "logging",
+    "monitoring",
+    "tracing",
+    "ssr",
+    "allstak"
+  ],
+  "type": "module",
+  "homepage": "https://allstak.sa",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AllStak/allstak-svelte.git"
+  },
+  "bugs": "https://github.com/AllStak/allstak-svelte/issues",
+  "license": "MIT",
+  "author": "AllStak <sdk@allstak.sa>",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./hooks/client": {
+      "types": "./dist/hooks/client.d.ts",
+      "import": "./dist/hooks/client.js",
+      "require": "./dist/hooks/client.cjs"
+    },
+    "./hooks/server": {
+      "types": "./dist/hooks/server.d.ts",
+      "import": "./dist/hooks/server.js",
+      "require": "./dist/hooks/server.cjs"
+    },
+    "./vite": {
+      "types": "./dist/vite.d.ts",
+      "import": "./dist/vite.js",
+      "require": "./dist/vite.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "svelte": "^4.0.0 || ^5.0.0",
+    "@sveltejs/kit": "^1.0.0 || ^2.0.0",
+    "vite": ">=4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "svelte": {
+      "optional": true
+    },
+    "@sveltejs/kit": {
+      "optional": true
+    },
+    "vite": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "@allstak/js": "^0.3.0"
+  },
+  "devDependencies": {
+    "@sveltejs/kit": "^2.5.0",
+    "@types/node": "^22.0.0",
+    "svelte": "^5.0.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.4.0",
+    "vite": "^5.4.0",
+    "vitest": "^2.1.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true,
+    "registry": "https://registry.npmjs.org/"
+  }
+}
