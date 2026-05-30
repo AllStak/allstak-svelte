@@ -28,8 +28,11 @@ jobs:
           node-version: 20
           registry-url: https://registry.npmjs.org
       # This package ships a pnpm-lock (no package-lock.json), so use a plain
-      # install rather than `npm ci`, and resolve deps from package.json.
-      - run: npm install --no-audit --no-fund
+      # install rather than `npm ci`. --legacy-peer-deps: the build/test
+      # dev-tooling (kit's transitive vite-plugin-svelte vs vite 5) has a peer
+      # conflict under npm's strict resolver; it does not affect the published
+      # package, whose only runtime dependency is @allstak/js.
+      - run: npm install --no-audit --no-fund --legacy-peer-deps
       - run: npm run build
       - run: npm run typecheck
       - run: npm test
